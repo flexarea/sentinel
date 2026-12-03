@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zone Watch</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6' fill='%23e5484d'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Zone Watch</h1>
+    <div class="status" id="status">
+      <span class="pill" id="st-server"><span class="dot"></span><span class="label">Connecting…</span></span>
+      <span class="pill" id="st-camera"><span class="dot"></span><span class="label">Camera</span></span>
+      <span class="metric" title="Inference frames per second"><span class="k">proc</span> <span id="st-fps">–</span> fps</span>
+      <span class="metric" title="Average inference time"><span class="k">infer</span> <span id="st-infer">–</span> ms</span>
+      <span class="metric" title="Camera capture rate"><span class="k">cap</span> <span id="st-cap">–</span> fps</span>
+    </div>
+    <div class="controls">
+      <button id="btn-edit-zone" type="button">✎ Edit zone</button>
+      <button id="btn-notify" type="button" hidden>Enable notifications</button>
+      <button id="btn-mute" type="button" aria-pressed="false">🔔 Sound on</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="feed-col">
+      <div class="editor-bar" id="editor-bar" hidden>
+        <div class="seg" role="group" aria-label="Drawing tool">
+          <button type="button" data-tool="rect" aria-pressed="true">▭ Rectangle</button>
+          <button type="button" data-tool="poly" aria-pressed="false">⬠ Polygon</button>
+        </div>
+        <span class="hint" id="editor-hint"></span>
+        <span class="error" id="editor-error" role="alert"></span>
+        <div class="actions">
+          <button type="button" id="btn-zone-clear">Clear</button>
+          <button type="button" id="btn-zone-cancel">Cancel</button>
+          <button type="button" id="btn-zone-save" class="primary">Save</button>
+        </div>
+      </div>
+      <div class="feed-wrap" id="feed-wrap">
+        <img id="feed" alt="" title="Live annotated camera feed">
+        <div class="feed-overlay" id="feed-offline" hidden>Camera disconnected — waiting for reconnect…</div>
+        <canvas id="zone-canvas"></canvas>
+        <div class="feed-counts" id="feed-counts">People: 0 · In zone: 0</div>
+      </div>
+    </section>
+
+    <aside class="log">
+      <div class="log-head">
+        <h2>Events</h2>
+        <span class="muted" id="log-count">0</span>
+      </div>
+      <p class="log-empty muted" id="log-empty">No events yet. Events appear when someone enters the zone.</p>
+      <ol class="log-list" id="log-list"></ol>
+    </aside>
+  </main>
+
+  <dialog id="lightbox">
+    <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+    <img id="lightbox-img" alt="Snapshot">
+    <p id="lightbox-caption" class="muted"></p>
+  </dialog>
+
+  <script src="/static/zone-editor.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

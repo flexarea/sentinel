@@ -1,0 +1,9 @@
+pyproject.toml
+app/__init__.py
+app/config.py
+app/main.py
+zone_watch.egg-info/PKG-INFO
+zone_watch.egg-info/SOURCES.txt
+zone_watch.egg-info/dependency_links.txt
+zone_watch.egg-info/requires.txt
+zone_watch.egg-info/top_level.txt
